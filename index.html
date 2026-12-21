@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta name="smc-hardening" content="v1">
-<meta name="smc-build" content="eva4-fvg-seq-1-polish-1-amdvp-7-valid-pre-1-fpe4b">
+<meta name="smc-build" content="eva4-fvg-seq-1-polish-1-amdvp-7-valid-pre-1-fpe4b-eva12smooth">
 <script>window.__E=[];window.__elog=function(e){try{var m=String(e&&e.message||e).slice(0,160),f=null;for(var i=0;i<__E.length;i++)if(__E[i].m===m)f=__E[i];if(f){f.c++}else if(__E.length<200)__E.push({t:Date.now(),m:m,c:1})}catch(_){__elog(_)}};addEventListener('error',function(v){__elog(v.error||v.message)});addEventListener('unhandledrejection',function(v){__elog(v.reason)});</script>
 <script id="eva9-governor">
 /* EVA9 · Ringan: (1) timer berat diperlambat otomatis, (2) MutationObserver digabung, (3) penanda boot chart. Tidak mengubah logika analisis. */
@@ -12,15 +12,17 @@ try{document.documentElement.classList.add('eva-boot')}catch(e){}
 /* 1 · timer adaptif: hanya yang MAHAL yang dijarangkan (maks 4x). Saat tab tersembunyi tidak disentuh agar alert tetap jalan. */
 W.setInterval=function(fn,ms){
  if(typeof fn!=='function'||!(ms>=300))return SI.apply(W,arguments);
- var ex=[].slice.call(arguments,2),cost=0,skip=0;
+ var ex=[].slice.call(arguments,2),cost=0,skip=0,pk=0;
  return SI.call(W,function(){
   if(document.hidden){skip=0;return fn.apply(this,ex)}
   if(skip>0){skip--;return}
+  if(cost>3&&ms<=5000&&pf.now()-(W.__ptrT||0)<220&&pk<2){pk++;return}pk=0;
   var t0=pf.now();
   try{return fn.apply(this,ex)}
   finally{var d=pf.now()-t0;cost=cost?cost*.7+d*.3:d;var f=Math.min(4,Math.ceil(cost/(ms*.025)));skip=f>1?f-1:0}
  },ms);
 };
+W.__ptrT=0;addEventListener('pointermove',function(){W.__ptrT=pf.now()},{passive:true,capture:true});
 /* 2 · gabungkan rentetan mutasi DOM menjadi satu panggilan (maks ~7x/detik) */
 if(MO){var NM=function(cb){var q=[],tm=0,mo=new MO(function(r){q.push.apply(q,r);if(tm)return;tm=setTimeout(function(){tm=0;var a=q;q=[];try{cb.call(mo,a,mo)}catch(e){try{__elog(e)}catch(_){}}},140)});return mo};NM.prototype=MO.prototype;W.MutationObserver=NM}
 /* 3 · penanda: chart sudah punya data -> lepas kerangka loading */
@@ -46,8 +48,8 @@ var n=0,iv=SI.call(W,function(){n++;try{if((typeof S!=='undefined'&&S&&S.candles
 <meta property="og:title" content="SMC Auto Analyzer · Multi-Asset Alert · Adv CRT">
 <meta property="og:description" content="6-step SMC confluence scored per timeframe: liquidity sweep, BOS/CHoCH, order block, FVG, confirmation, entry, SL and TP. Pro Scalping &amp; Pro Swing for Gold, Silver, Crypto and Forex. Android &amp; desktop.">
 <meta property="og:url" content="https://gyoutrain-lab.github.io/Trade_SMC_Auto_Analyzer_ProUI/">
-<meta property="og:image" content="https://gyoutrain-lab.github.io/Trade_SMC_Auto_Analyzer_ProUI/og-image.png?v=8fcab04a98">
-<meta property="og:image:secure_url" content="https://gyoutrain-lab.github.io/Trade_SMC_Auto_Analyzer_ProUI/og-image.png?v=8fcab04a98">
+<meta property="og:image" content="https://raw.githubusercontent.com/gyoutrain-lab/Trade_SMC_Auto_Analyzer_FootPrint/main/og-image.png">
+<meta property="og:image:secure_url" content="https://raw.githubusercontent.com/gyoutrain-lab/Trade_SMC_Auto_Analyzer_FootPrint/main/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -57,12 +59,12 @@ var n=0,iv=SI.call(W,function(){n++;try{if((typeof S!=='undefined'&&S&&S.candles
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SMC Auto Analyzer · Multi-Asset Alert · Adv CRT">
 <meta name="twitter:description" content="6-step SMC confluence, Pro Scalping and Pro Swing, live alerts. Gold, Silver, Crypto, Forex. Android-ready.">
-<meta name="twitter:image" content="https://gyoutrain-lab.github.io/Trade_SMC_Auto_Analyzer_ProUI/og-image.png?v=8fcab04a98">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/gyoutrain-lab/Trade_SMC_Auto_Analyzer_FootPrint/main/og-image.png">
 <meta name="twitter:image:alt" content="SMC Auto Analyzer: sinyal SMC live, konfluensi 6/6 dengan Bollinger, SMC dan CRT, rencana Pro Scalping dan Pro Swing untuk Gold, Silver, Crypto dan Forex">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/icon-64.png">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="shortcut icon" href="favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" href="https://raw.githubusercontent.com/gyoutrain-lab/Trade_SMC_Auto_Analyzer_FootPrint/main/favicon.ico" sizes="any">
+<link rel="shortcut icon" href="https://raw.githubusercontent.com/gyoutrain-lab/Trade_SMC_Auto_Analyzer_FootPrint/main/favicon.ico">
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/gyoutrain-lab/Trade_SMC_Auto_Analyzer_FootPrint/main/icon-512-maskable.png">
+<link rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/gyoutrain-lab/Trade_SMC_Auto_Analyzer_FootPrint/main/icon-512-maskable.png">
 <title>SMC Auto Analyzer · Premium</title>
 <style>
 :root{--bg:#0b0f17;--panel:#121826;--panel2:#171e2e;--line:#232c40;--tx:#d6deeb;--mut:#7d8aa5;--up:#26a69a;--dn:#ef5350;--acc:#4f8cff;--warn:#f5b942}
@@ -2035,6 +2037,7 @@ cv.addEventListener('pointerdown',e=>{
   if(PT.size===2){const [a,b]=[...PT.values()];pin={d:Math.hypot(a.x-b.x,a.y-b.y)||1,n:S.count,yz:S.yz,vert:Math.abs(a.y-b.y)>Math.abs(a.x-b.x)*1.2,off:S.offset,mx:(a.x+b.x)/2};drag=null}
   else if(PT.size===1)drag={x:e.clientX,off:S.offset}
 });
+let _rdq=0;const reqDraw=()=>{if(_rdq)return;_rdq=requestAnimationFrame(()=>{_rdq=0;draw()})};
 cv.addEventListener('pointermove',e=>{
   const r=cv.getBoundingClientRect();
   if(PT.has(e.pointerId))PT.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -2044,7 +2047,7 @@ cv.addEventListener('pointermove',e=>{
     if(pin.vert)S.yz=clamp(pin.yz*d/pin.d,.4,8);else S.count=clamp(Math.round(pin.n*pin.d/d),20,400);
     S.offset=clamp(pin.off+Math.round(((a.x+b.x)/2-pin.mx)/bwNow()),0,Math.max(0,S.candles.length-20));
   }else if(drag)S.offset=clamp(drag.off+Math.round((e.clientX-drag.x)/bwNow()),0,Math.max(0,S.candles.length-20));
-  draw();
+  reqDraw();
 });
 const ptUp=e=>{
   const was=PT.size;PT.delete(e.pointerId);
@@ -8340,7 +8343,7 @@ window.UPV5={get:function(){return exportP()},sync:function(){push(null,null,'AP
 const g=id=>document.getElementById(id),ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null};
 const nice=x=>{const p=Math.pow(10,Math.floor(Math.log10(x))),m=x/p;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*p},sum=mp=>{let x=0;mp.forEach(v=>x+=v);return x};
 const M={},J=(()=>{try{return JSON.parse(ls('fpJ')||'[]')}catch(e){return[]}})(),F={ws:[],ex:0,last:0,since:0,on:false,pend:new Set(),seen:{},as:{},at:{},tried:{},gu:{},dg:{},cn:[],dirty:false};
-const cfg=()=>({R:+g('fpR').value||5,V:+g('fpV').value||4,T:+g('fpT').value||2,W:(+g('fpW').value||30)*6e4,C:+g('fpC').value||0});
+let _cf=null,_cft=0;const cfg=()=>{const n=Date.now();if(_cf&&n-_cft<1500)return _cf;_cft=n;return _cf={R:+g('fpR').value||5,V:+g('fpV').value||4,T:+g('fpT').value||2,W:(+g('fpW').value||30)*6e4,C:+g('fpC').value||0}};
 const key=s=>s.replace('/USD','USDT'),FX=/^(AUD|CAD|CHF|EUR|GBP|JPY|NZD|USD|MXN|SGD|HKD|ZAR|TRY|NOK|SEK|PLN|CNH)\//;
 const t1=s=>!FX.test(s)&&/^[A-Z0-9]{2,10}\/USD$/.test(s);                 /* punya perpetual bursa: footprint asli */
 function st(s){return M[s]||(M[s]={s,step:0,b:new Map(),bid:null,ask:null,px:0,d:0,t0:Date.now(),src:'',proxy:false,bas:null,bsrc:'',mt5:false,mtAt:0,bookAt:0})}
@@ -8783,6 +8786,7 @@ function ensure(M,step,from){
   for(let i=Math.max(0,from);i<M.K.length;i++){
     const k=M.K[i];
     if(k.est&&!C.est){k.R=null;k.ua=null;continue}
+    if(k.est){const ek=step+'|'+k.t+'|'+k.o+'|'+k.h+'|'+k.l+'|'+k.c+'|'+k.v;let e=EC.get(ek);if(e===undefined){e=metrics(estRows(k,step),step,true);if(EC.size>900)EC.clear();EC.set(ek,e)}k.R=e;k.ua=null;continue}
     const closed=!k.live&&k.t+M.T<=now-MIN&&!k.est,key=cf+'|'+k.t,ch=closed&&d?d.cache.get(key):null;
     if(ch&&ch.bver===d.bver){k.R=ch.R;k.ua=ch.ua;continue}
     const rows=rowsOf(k,d,step);k.R=metrics(rows,step,k.est);k.ua=k.est?null:uaOf(k,d);
@@ -8896,6 +8900,9 @@ function analyze(sym){
 const VIEW={colW:0,ofs:0};
 const SLOW={card:0,main:0};
 let GEO=null,HOV=null,HOVM=null,LASTM=null,RAF=0,RAB=0,DR=null,OFF=null;
+let DPRV=1,LPM=0,LCX=0,TIPK='',TIPW=0,TIPH=0,GID=0,PMR=0,LD=0,SIG='',SIGT=0;const EC=new Map();
+/* dpr dibatasi 2x dan total piksel kanvas <= 4,2 juta: raster jauh lebih ringan di layar besar/4K */
+const calcDpr=(W,H)=>{let d=Math.min(window.devicePixelRatio||1,2);if(W*H*d*d>4.2e6)d=Math.max(1,Math.sqrt(4.2e6/(W*H)));return d};
 const CG=[45,212,167],CR=[255,93,115],CA=[245,185,66],CB=[91,140,255],CM=[125,138,165],CV=[179,136,255];
 const rg=(c,a)=>'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')';
 const hhmm=t=>{const d=new Date(t);return d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})};
@@ -8916,8 +8923,8 @@ function profileOf(M,i0,i1,pickEst){
 function renderCard(cv){
   if(!cv)return;
   const wrap=cv.parentNode,W=Math.floor(wrap.clientWidth),H=Math.floor(wrap.clientHeight);if(W<140||H<180)return;
-  const dpr=window.devicePixelRatio||1;
-  const x=OFF.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#0b0f17';x.fillRect(0,0,W,H);
+  const dpr=DPRV;
+  const x=OFF.getContext('2d',{alpha:false});x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#0b0f17';x.fillRect(0,0,W,H);
   const sym=curSym(),M=build(sym);
   if(!M){GEO=null;LASTM=null;note(x,W,H,['Belum ada data order-flow untuk '+(sym||'–'),'Feeder mengalirkan transaksi setelah simbol ini ada di daftar Absorpsi & Iceberg Desk (ditambah otomatis).','Pemanasan beberapa detik; backfill memuat riwayat bila sumbernya mendukung.']);return}
   const narrow=W<560,mr=narrow?50:62,prW=C.prof?(narrow?44:72):0,ml=4,plotW=W-ml-mr-prW,hD=narrow?46:58,hC=narrow?56:70,hA=18,gp=6,mt=20,ph=H-mt-hD-hC-hA-gp*2-4;
@@ -9043,33 +9050,42 @@ function renderCard(cv){
   /* tajuk */
   x.font='10px system-ui,sans-serif';x.textAlign='left';x.fillStyle='#9fb0cf';
   const sl=px(step,sg);x.fillText(sym+' · '+M.tf+(M.sub?' (TF detik → footprint 1m)':'')+' · '+MODES[eff]+' · baris '+sl+' · '+(qk==='R'?'REAL':qk==='P'?'PROXY (tick)':'ESTIMASI')+(M.useEst?' — semua candle estimasi':''),ml+4,10);
-  GEO={ml,mt,ph,plotW,cw,start,end,mn,mxp,step,cols,W,H,sym,M,A,narrow};
+  GEO={ml,mt,ph,plotW,cw,start,end,mn,mxp,step,cols,W,H,sym,M,A,narrow,gid:++GID};
   LASTM={M,A,step,start,end,PR};
   window.__FPE_VIS={t0:M.K[Math.max(0,start)]?M.K[Math.max(0,start)].t:0,t1:M.K[end-1]?M.K[end-1].t:0,i0:Math.max(0,start),i1:end};
 }
 function paintCard(){
   const cv=g('fpeCv');if(!cv||!cv.offsetParent)return;
   const wrap=cv.parentNode,W=Math.floor(wrap.clientWidth),H=Math.floor(wrap.clientHeight);if(W<140||H<180)return;
-  const dpr=window.devicePixelRatio||1,pw=Math.round(W*dpr),ph_=Math.round(H*dpr);
+  const dpr=(DPRV=calcDpr(W,H)),pw=Math.round(W*dpr),ph_=Math.round(H*dpr);
   if(cv.width!==pw||cv.height!==ph_){cv.width=pw;cv.height=ph_;cv.style.width=W+'px';cv.style.height=H+'px'}
   if(!OFF)OFF=document.createElement('canvas');if(OFF.width!==pw||OFF.height!==ph_){OFF.width=pw;OFF.height=ph_}
-  const t0=performance.now();try{renderCard(cv)}finally{blit()}
+  const t0=performance.now();try{renderCard(cv)}finally{blitBase();blit()}
   SLOW.card=SLOW.card?SLOW.card*.7+(performance.now()-t0)*.3:performance.now()-t0
 }
-/* blit: tempel gambar jadi + sorotan kolom + crosshair. Murah, dipakai untuk gerakan kursor. */
-function blit(){
+/* blitBase: tempel gambar jadi (sekali per repaint). blit: sorotan kolom + crosshair di kanvas overlay terpisah (murah, dipakai untuk gerakan kursor). */
+function blitBase(){
   const cv=g('fpeCv');if(!cv||!OFF||!cv.offsetParent||!OFF.width)return;
-  const x=cv.getContext('2d'),dpr=window.devicePixelRatio||1;x.setTransform(1,0,0,1,0,0);x.drawImage(OFF,0,0);x.setTransform(dpr,0,0,dpr,0,0);
-  const G=GEO;if(!G)return;
-  const hi=HOVM!=null?HOVM:(HOV&&HOV.i!=null?HOV.i:null);
-  if(hi!=null&&G.cols.has(hi)){x.fillStyle='rgba(91,140,255,.08)';x.fillRect(G.ml+(hi-G.start)*G.cw,G.mt,G.cw,G.ph)}
+  const x=cv.getContext('2d',{alpha:false});x.setTransform(1,0,0,1,0,0);x.drawImage(OFF,0,0)
+}
+/* blit: sorotan kolom + crosshair + label harga memakai elemen DOM yang hanya digeser lewat transform (tanpa menggambar ulang kanvas): gerakan kursor nyaris gratis */
+let OVG=-1,OVE=null;
+function blit(){
+  const root=g('fpeOv');if(!root)return;
+  if(!OVE)OVE={c:g('fpeCol'),v:g('fpeVl'),h:g('fpeHl'),t:g('fpeTag')};
+  const e=OVE,G=GEO,H=(el,on)=>{const d=on?'block':'none';if(el.style.display!==d)el.style.display=d};
+  if(!G){H(e.c,0);H(e.v,0);H(e.h,0);H(e.t,0);return}
+  const mr=G.W-G.ml-G.plotW-(C.prof?(G.narrow?44:72):0),hi=HOVM!=null?HOVM:(HOV&&HOV.i!=null?HOV.i:null);
+  if(OVG!==G.gid){OVG=G.gid;e.c.style.width=G.cw+'px';e.c.style.height=G.ph+'px';e.v.style.height=G.ph+'px';e.h.style.width=G.plotW+'px';e.t.style.width=(mr-2)+'px';e.t.style.height='16px'}
+  if(hi!=null&&G.cols.has(hi)){H(e.c,1);e.c.style.transform='translate('+(G.ml+(hi-G.start)*G.cw)+'px,'+G.mt+'px)'}else H(e.c,0);
   if(HOV&&HOV.x>=G.ml&&HOV.x<=G.ml+G.plotW&&HOV.y>=G.mt&&HOV.y<=G.mt+G.ph){
-    const mr=G.W-G.ml-G.plotW-(C.prof?(G.narrow?44:72):0);
-    x.strokeStyle='rgba(214,222,235,.28)';x.setLineDash([3,3]);x.beginPath();x.moveTo(G.ml,HOV.y);x.lineTo(G.ml+G.plotW,HOV.y);x.moveTo(HOV.x,G.mt);x.lineTo(HOV.x,G.mt+G.ph);x.stroke();x.setLineDash([]);
-    const pp=G.mn+(1-(HOV.y-G.mt)/G.ph)*(G.mxp-G.mn);x.font='10px system-ui,sans-serif';x.textBaseline='middle';x.textAlign='left';x.fillStyle='#2b3550';x.fillRect(G.W-mr,HOV.y-8,mr-2,16);x.fillStyle='#fff';x.fillText(px(pp,G.sym),G.W-mr+3,HOV.y)}
+    H(e.v,1);H(e.h,1);H(e.t,1);e.v.style.transform='translate('+Math.round(HOV.x)+'px,'+G.mt+'px)';e.h.style.transform='translate('+G.ml+'px,'+Math.round(HOV.y)+'px)';
+    const pp=G.mn+(1-(HOV.y-G.mt)/G.ph)*(G.mxp-G.mn),tx=px(pp,G.sym);if(e.t.__s!==tx){e.t.__s=tx;e.t.textContent=tx}e.t.style.transform='translate('+(G.W-mr)+'px,'+Math.round(HOV.y-8)+'px)'
+  }else{H(e.v,0);H(e.h,0);H(e.t,0)}
 }
 function scheduleBlit(){if(RAB||RAF)return;RAB=requestAnimationFrame(()=>{RAB=0;try{blit()}catch(e){E(e)}})}
 function schedule(){if(RAF)return;RAF=requestAnimationFrame(()=>{RAF=0;try{paintCard()}catch(e){E(e)}})}
+function sigNow(){const s=getS(),sym=curSym(),d=D[sym],lc=s&&s.candles&&s.candles.length?s.candles[s.candles.length-1]:null;return sym+'|'+curTf()+'|'+(d?d.ver:0)+'|'+(lc?lc.t+':'+lc.c+':'+lc.h+':'+lc.l:0)+'|'+Math.floor(Date.now()/MIN)+'|'+((s&&s.offset)||0)}
 
 /* ---------- tooltip ---------- */
 function tipHTML(i,py){
@@ -9085,11 +9101,15 @@ function tipHTML(i,py){
   const ev=G.A.ev.filter(e=>e.i===i&&e.type!=='stack');if(ev.length)h+='<br>'+ev.map(e=>'<span class="'+(e.dir>0?'up':'dn')+'">'+EVT[e.type].l(e)+'</span>').join('<br>');
   return h
 }
-function showTip(e){
-  const tp=g('fpeTip'),G=GEO;if(!tp||!G||!HOV){if(tp)tp.style.display='none';return}
-  const i=Math.floor((HOV.x-G.ml)/G.cw)+G.start;if(HOV.x<G.ml||HOV.x>G.ml+G.plotW||HOV.y<G.mt||HOV.y>G.mt+G.ph||!G.cols.has(i)){tp.style.display='none';return}
-  tp.innerHTML=tipHTML(i,HOV.y);tp.style.display='block';
-  const w=tp.offsetWidth,h=tp.offsetHeight;let lx=HOV.x+14,ly=HOV.y+10;if(lx+w>G.W-4)lx=HOV.x-w-14;if(ly+h>G.H-4)ly=G.H-h-4;tp.style.left=Math.max(2,lx)+'px';tp.style.top=Math.max(2,ly)+'px'
+function showTip(){
+  const tp=g('fpeTip'),G=GEO;if(!tp)return;
+  if(!G||!HOV){if(tp.style.display!=='none')tp.style.display='none';TIPK='';return}
+  const i=Math.floor((HOV.x-G.ml)/G.cw)+G.start;
+  if(HOV.x<G.ml||HOV.x>G.ml+G.plotW||HOV.y<G.mt||HOV.y>G.mt+G.ph||!G.cols.has(i)){if(tp.style.display!=='none')tp.style.display='none';TIPK='';return}
+  const rj=Math.floor((G.mn+(1-(HOV.y-G.mt)/G.ph)*(G.mxp-G.mn))/G.step),key=i+'|'+rj+'|'+G.gid;
+  if(key!==TIPK){TIPK=key;tp.innerHTML=tipHTML(i,HOV.y);tp.style.display='block';TIPW=tp.offsetWidth;TIPH=tp.offsetHeight}else if(tp.style.display!=='block')tp.style.display='block';
+  let lx=HOV.x+14,ly=HOV.y+10;if(lx+TIPW>G.W-4)lx=HOV.x-TIPW-14;if(ly+TIPH>G.H-4)ly=G.H-TIPH-4;
+  tp.style.transform='translate('+Math.round(Math.max(2,lx))+'px,'+Math.round(Math.max(2,ly))+'px)'
 }
 
 /* ---------- panel ringkasan perilaku institusi ---------- */
@@ -9125,8 +9145,9 @@ function renderInfo(){
   const bk=brokerOf(sym);let bkh;
   if(bk){const sp=bk.ratio>=2.5,fr=bk.age>20e3;bkh='<div>Spread kini <b class="'+(sp?'warn':'')+'">'+px(bk.cur,sym)+'</b> · median 15 mnt '+px(bk.med,sym)+' (×'+bk.ratio.toFixed(1)+')'+(sp?' <span class="warn">melebar: likuiditas menipis / risiko slippage</span>':'')+'</div><div>Tick/menit (terakhir) '+bk.rate+' · median '+bk.rmed+(bk.rmed&&bk.rate<bk.rmed*.3?' <span class="warn">feed melambat</span>':'')+'</div>'+(fr?'<div class="warn">Quote terakhir '+Math.round(bk.age/1e3)+' dtk lalu: feed beku atau pasar sepi</div>':'')}
   else bkh='<div class="fpe-mu">Butuh MT5 bridge tersambung (spread dan laju tick broker). Tanpa itu panel ini kosong.</div>';
-  el.innerHTML='<div class="fpe-chips">'+chips.join('')+'</div><div class="fpe-reas">'+b.reasons.map(r=>'<span class="'+(r[0]==='＋'?'up':'dn')+'">'+esc(r)+'</span>').join(' ')+'</div>'+
-   '<div class="fpe-grid"><div><h4>Perilaku institusi terbaru</h4>'+evh+'</div><div><h4>Zona & level</h4>'+zh+(zb?'<div class="fpe-mu">'+zb+' zona sudah ditembus (tidak ditampilkan)</div>':'')+uh+nh+bg+'</div><div><h4>Broker & likuiditas</h4>'+bkh+'</div></div>'
+  const html='<div class="fpe-chips">'+chips.join('')+'</div><div class="fpe-reas">'+b.reasons.map(r=>'<span class="'+(r[0]==='＋'?'up':'dn')+'">'+esc(r)+'</span>').join(' ')+'</div>'+
+   '<div class="fpe-grid"><div><h4>Perilaku institusi terbaru</h4>'+evh+'</div><div><h4>Zona & level</h4>'+zh+(zb?'<div class="fpe-mu">'+zb+' zona sudah ditembus (tidak ditampilkan)</div>':'')+uh+nh+bg+'</div><div><h4>Broker & likuiditas</h4>'+bkh+'</div></div>';
+  if(el.__h!==html){el.__h=html;el.innerHTML=html}
 }
 
 /* ====================================== overlay di chart utama (disinkronkan lewat window.__CY) ====================================== */
@@ -9209,9 +9230,14 @@ function alerts(){
 const CSS=`#fpeCard .fpe-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:5px 0}
 #fpeCard .fpe-bar select,#fpeCard .fpe-bar button,#fpeCard .fpe-bar input[type=number]{padding:4px 7px;font-size:12px;min-height:30px}
 #fpeCard .fpe-bar input[type=number]{width:54px}
-#fpeCard .fpe-wrap{position:relative;height:clamp(440px,70vh,780px);border:1px solid var(--line);border-radius:8px;background:#0b0f17;overflow:hidden}
+#fpeCard .fpe-wrap{position:relative;height:clamp(440px,70vh,780px);border:1px solid var(--line);border-radius:8px;background:#0b0f17;overflow:hidden;contain:layout paint style}
 #fpeCv{display:block;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
-#fpeTip{position:absolute;z-index:5;pointer-events:none;max-width:310px;padding:6px 8px;font-size:11.5px;line-height:1.45;background:rgba(10,14,24,.96);border:1px solid var(--line);border-radius:8px;display:none;white-space:normal;overflow-wrap:normal}
+#fpeOv{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+#fpeOv>div{position:absolute;left:0;top:0;display:none;pointer-events:none;will-change:transform}
+#fpeVl{width:0;border-left:1px dashed rgba(214,222,235,.32)}#fpeHl{height:0;border-top:1px dashed rgba(214,222,235,.32)}
+#fpeCol{background:rgba(91,140,255,.08)}
+#fpeTag{background:#2b3550;color:#fff;font:10px/16px system-ui,sans-serif;padding:0 3px;box-sizing:border-box;overflow:hidden;white-space:nowrap}
+#fpeTip{position:absolute;left:0;top:0;will-change:transform;z-index:5;pointer-events:none;max-width:310px;padding:6px 8px;font-size:11.5px;line-height:1.45;background:rgba(10,14,24,.96);border:1px solid var(--line);border-radius:8px;display:none;white-space:normal;overflow-wrap:normal}
 #fpeCard .fpe-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
 #fpeCard .fpe-chip{padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-size:12px}
 #fpeCard .fpe-chip.up{border-color:var(--up)}#fpeCard .fpe-chip.dn{border-color:var(--dn)}#fpeCard .fpe-chip.warn{border-color:var(--warn)}
@@ -9245,7 +9271,7 @@ function mount(){
   '<button id="fpeZo" title="Perkecil kolom" aria-label="Perkecil">−</button><button id="fpeZi" title="Perbesar kolom" aria-label="Perbesar">+</button><button id="fpeRst" title="Kembali ke candle terbaru">⟲</button><button id="fpeBfB" title="Muat ulang riwayat transaksi (Binance / MT5)">⤓ Backfill</button><button id="fpePng" title="Simpan gambar">💾</button></div>'+
   '<div class="fpe-bar">'+ck('imb','Imbalance')+ck('stk','Stack')+ck('poc','POC·UA')+ck('prof','Profil')+ck('vwap','VWAP')+ck('big','Print besar')+ck('est','Isi estimasi OHLCV','Candle tanpa data transaksi digambar sebagai bentuk sebaran tanpa angka')+ck('sync','Ikuti chart utama','Geser/zoom dan simbol/TF mengikuti chart utama')+ck('ovl','Overlay di chart utama')+ck('alert','Alert order-flow','Alert hanya dari data REAL, memakai saklar Alerts di header')+ck('auto','Auto-umpan simbol','Tambahkan simbol chart ke feeder Absorpsi & Iceberg Desk')+'</div>'+
   '<details><summary>Parameter deteksi</summary><div class="fpe-bar">'+nm('ratio','Rasio imbalance ≥',1.5,10)+nm('stack','Stack ≥ baris',2,8)+nm('minv','Vol min % POC',0,50)+nm('bfMin','Backfill mnt',15,720)+nm('bfPages','Maks halaman',4,120)+'</div><div class="hint">Ambang awal belum teruji pada data Anda. Ubah, amati, dan nilai lewat uji maju; jangan dianggap parameter terbukti.</div></details>'+
-  '<div class="fpe-wrap"><canvas id="fpeCv"></canvas><div id="fpeTip"></div></div><div id="fpeInfo"><div class="hint">Menunggu data order-flow…</div></div>'+
+  '<div class="fpe-wrap"><canvas id="fpeCv"></canvas><div id="fpeOv"><div id="fpeCol"></div><div id="fpeVl"></div><div id="fpeHl"></div><div id="fpeTag"></div></div><div id="fpeTip"></div></div><div id="fpeInfo"><div class="hint">Menunggu data order-flow…</div></div>'+
   '<details><summary>Cara membaca, kualitas data, dan batasan</summary><div class="hint">'+HOW+'</div></details>';
   box.after(c);
   const sync=()=>{c.querySelectorAll('[data-c]').forEach(i=>i.checked=!!C[i.dataset.c]);c.querySelectorAll('[data-n]').forEach(i=>i.value=C[i.dataset.n]);g('fpeMode').value=C.mode;g('fpeRows').value=String(C.rows);g('fpeReset').value=C.reset;g('fpePs').value=C.pscope};
@@ -9264,16 +9290,17 @@ function mount(){
   g('fpeBfB').onclick=()=>{const s=curSym();if(s){const d=dsOf(s);d.bf.tries=0;backfill(s,true).then(()=>{BC=null;schedule()})}};
   g('fpePng').onclick=()=>{try{const a=document.createElement('a');a.download='footprint-'+curSym().replace('/','')+'-'+curTf()+'.png';a.href=g('fpeCv').toDataURL('image/png');a.click()}catch(e){E(e)}};
   const cv=g('fpeCv'),maxOfs=()=>{const s=getS(),n=(GEO&&GEO.M)?GEO.M.K.length:0;return Math.max(0,(C.sync&&s&&s.candles?s.candles.length:n)-8)},curOfs=()=>{const s=getS();return C.sync&&s&&GEO&&GEO.M.chartOK?(s.offset||0):VIEW.ofs};
-  const setOfs=n=>{n=clamp(n,0,maxOfs());const s=getS();if(C.sync&&s&&GEO&&GEO.M.chartOK){s.offset=clamp(n,0,Math.max(0,s.candles.length-20));try{draw()}catch(e){E(e)}}else VIEW.ofs=n;schedule()};
-  let mt=0;const mainSoon=()=>{if(mt||!C.ovl)return;mt=setTimeout(()=>{mt=0;try{draw()}catch(e){E(e)}},300)};
-  cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(x){}DR={x:e.clientX,ofs:curOfs(),moved:0}});
-  cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();HOV={x:e.clientX-r.left,y:e.clientY-r.top};
-    if(GEO){const i=Math.floor((HOV.x-GEO.ml)/GEO.cw)+GEO.start;HOV.i=GEO.cols.has(i)?i:null;const hi=HOV.i!=null&&GEO.M.chartOK&&HOV.i<GEO.M.chartN?HOV.i:null;if(hi!==HOVI){HOVI=hi;mainSoon()}}
-    if(DR&&GEO){const dx=e.clientX-DR.x;if(Math.abs(dx)>4)DR.moved=1;if(DR.moved)setOfs(DR.ofs+Math.round(dx/GEO.cw))}
-    if(DR&&DR.moved)schedule();else scheduleBlit();showTip()});
-  const up=e=>{if(e.type==='pointerup'&&DR&&!DR.moved){requestAnimationFrame(()=>showTip())}DR=null;if(e.pointerType&&e.pointerType!=='mouse'){}};
+  const setOfs=n=>{n=clamp(n,0,maxOfs());const s=getS();if(C.sync&&s&&GEO&&GEO.M.chartOK){s.offset=clamp(n,0,Math.max(0,s.candles.length-20));const nw=performance.now();if(nw-LD>90){LD=nw;try{draw()}catch(e){E(e)}}else mainSoon()}else VIEW.ofs=n;schedule()};
+  let mt=0;const mainSoon=()=>{if(!C.ovl)return;clearTimeout(mt);mt=setTimeout(()=>{mt=0;try{draw()}catch(e){E(e)}},350)};
+  cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(x){}DR={x:e.clientX,ofs:curOfs(),moved:0};LCX=e.clientX});
+  const hover=()=>{PMR=0;
+    if(GEO&&HOV){const i=Math.floor((HOV.x-GEO.ml)/GEO.cw)+GEO.start;HOV.i=GEO.cols.has(i)?i:null;const hi=HOV.i!=null&&GEO.M.chartOK&&HOV.i<GEO.M.chartN?HOV.i:null;if(hi!==HOVI){HOVI=hi;if(!DR)mainSoon()}}
+    if(DR&&GEO){const dx=LCX-DR.x;if(Math.abs(dx)>4)DR.moved=1;if(DR.moved)setOfs(DR.ofs+Math.round(dx/GEO.cw))}
+    if(DR&&DR.moved)schedule();else blit();showTip()};
+  cv.addEventListener('pointermove',e=>{HOV={x:e.offsetX,y:e.offsetY};LCX=e.clientX;LPM=performance.now();if(!PMR)PMR=requestAnimationFrame(hover)});
+  const up=e=>{const was=DR&&DR.moved;if(e.type==='pointerup'&&DR&&!DR.moved){requestAnimationFrame(()=>showTip())}DR=null;if(was&&C.sync){try{draw()}catch(x){E(x)}}};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){HOV=null;HOVI=null;const t=g('fpeTip');if(t)t.style.display='none';scheduleBlit();mainSoon()}});
+  cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){HOV=null;HOVI=null;TIPK='';const t=g('fpeTip');if(t)t.style.display='none';scheduleBlit();mainSoon()}});
   cv.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();zoom(e.deltaY>0?.88:1.14)},{passive:false});
   cv.addEventListener('dblclick',()=>g('fpeRst').click());
   try{new ResizeObserver(()=>schedule()).observe(cv.parentNode)}catch(e){addEventListener('resize',schedule)}
@@ -9294,7 +9321,7 @@ setInterval(()=>{
   try{
     if(document.hidden)return;
     const s=getS(),key=curSym()+'|'+curTf();if(key!==lastKey){lastKey=key;VIEW.ofs=0;BC=null;AC={};if(g('fpeCard'))syncFeed()}
-    tI++;if(g('fpeCard')&&g('fpeCv')&&g('fpeCv').offsetParent){if(tI%(SLOW.card>30?6:2)===0&&!DR)schedule();if(tI%(SLOW.card>30?6:3)===0)renderInfo()}
+    tI++;if(g('fpeCard')&&g('fpeCv')&&g('fpeCv').offsetParent){const calm=performance.now()-LPM>500;if(calm){if(tI%(SLOW.card>30?6:2)===0&&!DR){const sg=sigNow();if(sg!==SIG||Date.now()-SIGT>15000){SIG=sg;SIGT=Date.now();schedule()}}if(tI%(SLOW.card>30?6:3)===0)renderInfo()}}
     if(tI%4===0&&g('fpeCard'))syncFeed();
     if(tI%3===0)alerts()
   }catch(e){E(e)}
